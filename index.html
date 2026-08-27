@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+  <meta name="theme-color" content="#f4e6c8">
+  <title>Sleeping Pug – Home Prototype</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">SLEEPING <span>PUG</span></div>
+      <div class="wallet">
+        <button class="currency"><span>🪙</span><b id="coins">1250</b></button>
+        <button class="currency"><span>💎</span><b id="gems">20</b></button>
+        <button class="currency"><span>⭐</span><b id="stars">0</b></button>
+      </div>
+    </header>
+
+    <main>
+      <section id="screen-home" class="screen active">
+        <div class="home-layout">
+          <aside class="side-card left-side">
+            <button class="side-action" data-go="tasks"><span>📋</span>Aufgaben</button>
+            <button class="side-action" data-go="rewards"><span>🎁</span>Belohnungen</button>
+            <button class="side-action" id="photoBtn"><span>📸</span>Foto</button>
+          </aside>
+
+          <section class="room-card">
+            <div class="room-title-row">
+              <div>
+                <small>DEIN ZUHAUSE</small>
+                <h1>Wohnzimmer</h1>
+              </div>
+              <button class="build-btn" data-go="shop">🔨 Bauen</button>
+            </div>
+
+            <div id="room" class="room">
+              <div class="wall wall-left"></div>
+              <div class="wall wall-right"></div>
+              <div class="floor"></div>
+              <div class="window">☀️</div>
+              <div class="frame">🐶</div>
+
+              <div class="furniture sofa hidden-item" id="item-sofa">🛋️</div>
+              <div class="furniture plant hidden-item" id="item-plant">🪴</div>
+              <div class="furniture rug hidden-item" id="item-rug"></div>
+              <div class="furniture shelf hidden-item" id="item-shelf">🗄️</div>
+              <div class="furniture bowl hidden-item" id="item-bowl">🥣</div>
+              <div class="furniture bed" id="item-bed">🛏️</div>
+
+              <div class="pug-area">
+                <div class="zzz">Z <span>Z</span> <span>Z</span></div>
+                <div class="pug">🐶</div>
+                <div class="pug-bed"></div>
+              </div>
+            </div>
+
+            <div class="room-progress">
+              <div>
+                <small>Raumfortschritt</small>
+                <strong id="roomProgressText">1 / 6 Möbel</strong>
+              </div>
+              <div class="progress"><div id="roomProgressBar"></div></div>
+            </div>
+          </section>
+
+          <aside class="side-card right-side">
+            <div class="pug-status">
+              <span class="status-tag happy">Glücklich</span>
+              <div class="status-face">🐶💤</div>
+              <p>Ein glücklicher Mops schläft tiefer und bringt bessere Belohnungen.</p>
+            </div>
+          </aside>
+        </div>
+
+        <section class="quick-section">
+          <div class="section-head">
+            <div>
+              <small>SPIELEN & VERDIENEN</small>
+              <h2>Minispiele</h2>
+            </div>
+            <button class="text-btn" data-go="games">Alle ansehen →</button>
+          </div>
+          <div class="mini-grid">
+            <button class="mini-card playable" id="quickSleepy">
+              <div class="mini-icon">🌙</div>
+              <div><b>Sleepy Pug</b><small>Beschütze den schlafenden Mops</small></div>
+              <span class="reward">+ 🪙 + ⭐</span>
+            </button>
+            <button class="mini-card locked">
+              <div class="mini-icon">🏃</div>
+              <div><b>Pug Run</b><small>Demnächst verfügbar</small></div>
+              <span class="lock">🔒 Level 5</span>
+            </button>
+            <button class="mini-card locked">
+              <div class="mini-icon">🦴</div>
+              <div><b>Snack Hunt</b><small>Demnächst verfügbar</small></div>
+              <span class="lock">🔒 Level 8</span>
+            </button>
+          </div>
+        </section>
+      </section>
+
+      <section id="screen-shop" class="screen">
+        <div class="page-head">
+          <button class="back" data-go="home">←</button>
+          <div><small>PERSONALISIERE</small><h1>Shop</h1></div>
+        </div>
+        <div class="tabs">
+          <button class="tab active">Möbel</button><button class="tab">Dekoration</button><button class="tab">Wände</button><button class="tab">Böden</button>
+        </div>
+        <div id="shopGrid" class="shop-grid"></div>
+      </section>
+
+      <section id="screen-tasks" class="screen">
+        <div class="page-head">
+          <button class="back" data-go="home">←</button>
+          <div><small>DEINE ZIELE</small><h1>Aufgaben</h1></div>
+        </div>
+        <div id="taskList" class="task-list"></div>
+      </section>
+
+      <section id="screen-rewards" class="screen">
+        <div class="page-head">
+          <button class="back" data-go="home">←</button>
+          <div><small>TÄGLICH</small><h1>Belohnungen</h1></div>
+        </div>
+        <div class="reward-board">
+          <div class="reward-day done"><b>Tag 1</b><span>🪙 100</span><small>Abgeholt</small></div>
+          <div class="reward-day current"><b>Tag 2</b><span>🎁</span><button id="dailyBtn">Abholen</button></div>
+          <div class="reward-day"><b>Tag 3</b><span>💎 3</span></div>
+          <div class="reward-day"><b>Tag 4</b><span>⭐ 5</span></div>
+          <div class="reward-day"><b>Tag 5</b><span>🧰</span></div>
+        </div>
+      </section>
+
+      <section id="screen-games" class="screen">
+        <div class="page-head">
+          <button class="back" data-go="home">←</button>
+          <div><small>SPIELEN</small><h1>Minispiele</h1></div>
+        </div>
+        <div class="games-page-grid">
+          <button class="game-big playable" id="openSleepy">
+            <span class="game-art">🌙🐶</span>
+            <div><b>Sleepy Pug</b><small>Tippe die Störer weg, bevor sie den Mops erreichen.</small></div>
+            <span>Spielen →</span>
+          </button>
+          <button class="game-big disabled"><span class="game-art">🐶💨</span><div><b>Pug Run</b><small>Endless Runner durch Haus, Garten und Park.</small></div><span>🔒 Level 5</span></button>
+          <button class="game-big disabled"><span class="game-art">🦴🔎</span><div><b>Snack Hunt</b><small>Finde versteckte Snacks und löse kleine Rätsel.</small></div><span>🔒 Level 8</span></button>
+        </div>
+      </section>
+
+      <section id="screen-minigame" class="screen minigame-screen">
+        <div class="mini-hud">
+          <button class="back mini-back" data-go="home">✕</button>
+          <div>⭐ <b id="miniScore">0</b></div>
+          <div>⏱ <b id="miniTime">15.0</b></div>
+        </div>
+        <div id="miniField" class="mini-field">
+          <div class="mini-pug">🐶💤</div>
+          <div class="mini-pillow"></div>
+        </div>
+        <div class="mini-tip">Tippe die Störer an, bevor sie den Mops erreichen.</div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav">
+      <button data-go="home" class="nav-btn active"><span>🏠</span>Home</button>
+      <button data-go="shop" class="nav-btn"><span>🛍️</span>Shop</button>
+      <button data-go="tasks" class="nav-btn"><span>📋</span>Aufgaben</button>
+      <button data-go="games" class="nav-btn"><span>🎮</span>Spiele</button>
+      <button class="nav-btn"><span>⚙️</span>Mehr</button>
+    </nav>
+
+    <div id="toast" class="toast"></div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
